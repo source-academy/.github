@@ -1,7 +1,7 @@
 # Source Academy
 
-An open-source learning platform for programming, built around the textbook *Structure and Interpretation of Computer Programs, JavaScript Adaptation*.
+An online experiential environment for computational thinking, developed for courses that use the book *Structure and Interpretation of Computer Programs, JavaScript Edition* (SICP JS).
 
 - Application: https://sourceacademy.org
-- About: https://about.sourceacademy.org
-- Documentation and contributor guide: https://docs.sourceacademy.org
+- About, for learners, educators, developers and researchers: https://about.sourceacademy.org
+- Documentation of the Source languages: https://docs.sourceacademy.org
