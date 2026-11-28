@@ -1,7 +1,7 @@
 # source-academy/.github
 
 Organisation profile (`profile/README.md`) and default community health files
-(`SECURITY.md`, `CONTRIBUTING.md`, issue and pull-request templates) for every
+(`SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull-request templates) for every
 repository that has none of its own.
 
 ## Checklist for a new repository
