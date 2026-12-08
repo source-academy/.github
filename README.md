@@ -1,5 +1,7 @@
 # source-academy/.github
 
+Documentation: <https://docs.sourceacademy.org>.
+
 Organisation profile (`profile/README.md`) and default community health files
 (`SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull-request templates) for every
 repository that has none of its own.
