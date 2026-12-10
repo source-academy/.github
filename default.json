@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Source Academy's shared Renovate preset: repositories extend it with \"github>source-academy/.github\". Renovate opens the version updates; Dependabot is kept for security updates only.",
+  "extends": ["config:recommended", ":dependencyDashboard", ":label(dependencies)"],
+  "packageRules": [
+    {
+      "description": "Update the lockfile only, and wait five days after a release.",
+      "matchPackageNames": ["*"],
+      "rangeStrategy": "update-lockfile",
+      "minimumReleaseAge": "5 days"
+    },
+    {
+      "description": "One pull request a week for all minor and patch updates.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch updates",
+      "schedule": ["before 5am on monday"]
+    },
+    {
+      "description": "A major update is never grouped and waits for a tick on the dashboard.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

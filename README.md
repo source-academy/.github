@@ -16,6 +16,25 @@ rulesets and organisation-wide merge settings are not available on our plan:
 1. Run `scripts/apply-baseline.sh --apply <repo>`. It enables **Automatically delete
    head branches** and creates the default-branch ruleset (pull request required,
    no force push, no deletion).
-2. Add a CI workflow if the repository has code, and add `dependabot.yml` for
-   grouped version updates.
+2. Add a CI workflow if the repository has code. For dependency updates add a
+   `renovate.json` that extends the shared preset (see below), and no
+   `dependabot.yml`: Dependabot is kept for security updates only.
 3. Check that the repository shows the organisation `SECURITY.md` (Security tab).
+
+## Dependency updates
+
+Renovate opens the version updates; Dependabot (part of the baseline above) handles
+security updates and alerts only. The shared Renovate preset is `default.json`: one pull
+request a week for all minor and patch updates, a five-day wait after a release, and major
+updates only when someone ticks them on the repository's Dependency Dashboard issue.
+
+A repository uses it with this `renovate.json`, adding only what is its own:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>source-academy/.github"]
+}
+```
+
+The Renovate GitHub App must be installed on the repository by an organisation owner.
