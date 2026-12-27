@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Source Academy's shared Renovate preset: repositories extend it with \"github>source-academy/.github\". Renovate opens the version updates; Dependabot is kept for security updates only.",
   "extends": ["config:recommended", ":dependencyDashboard", ":label(dependencies)"],
+  "vulnerabilityAlerts": { "enabled": false },
   "packageRules": [
     {
       "description": "Update the lockfile only, and wait five days after a release.",
