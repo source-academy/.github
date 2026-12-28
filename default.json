@@ -4,6 +4,11 @@
   "extends": ["config:recommended", ":dependencyDashboard", ":label(dependencies)"],
   "packageRules": [
     {
+      "description": "Node stays on 24 until the documentation site (Node.js version) says otherwise; this covers node-version in workflows.",
+      "matchDepNames": ["node"],
+      "allowedVersions": "<25"
+    },
+    {
       "description": "Update the lockfile only, and wait five days after a release.",
       "matchPackageNames": ["*"],
       "rangeStrategy": "update-lockfile",
