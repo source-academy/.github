@@ -9,4 +9,10 @@ In short:
 
 A repository may have its own `CONTRIBUTING.md`; if so, that one takes precedence.
 
+## Dependency updates
+
+Renovate opens the version updates (one pull request a week for all minor and patch updates; a major update waits for a tick on the Dependency Dashboard issue), and Dependabot opens security updates.
+
+The repository's maintainer team (`<repository>-maintain`) merges both, once the required CI jobs pass and the release notes show nothing breaking. Where there is no such team, an organisation owner does.
+
 Everyone who takes part is expected to follow our [code of conduct](CODE_OF_CONDUCT.md). To report a security problem, see our [security policy](SECURITY.md).
