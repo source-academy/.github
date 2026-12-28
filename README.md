@@ -38,3 +38,39 @@ A repository uses it with this `renovate.json`, adding only what is its own:
 ```
 
 The Renovate GitHub App must be installed on the repository by an organisation owner.
+
+## Stale pull requests and issues
+
+`.github/workflows/stale.yml` is shared. A pull request with no activity for six months,
+or an issue with none for a year, gets a comment, and is closed 30 days later unless
+somebody responds. It can be reopened, and no branch is deleted. The label `pinned`
+exempts either one.
+
+A repository uses it with this `.github/workflows/stale.yml`:
+
+```yaml
+name: Stale
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      debug-only:
+        description: Only log what would happen, without commenting, labelling or closing
+        type: boolean
+        default: true
+
+permissions:
+  actions: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    uses: source-academy/.github/.github/workflows/stale.yml@main
+    with:
+      debug-only: ${{ inputs.debug-only || false }}
+```
+
+A manual run only logs what would happen, unless you untick `debug-only`.
